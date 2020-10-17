@@ -203,3 +203,19 @@ db.flightData.insertMany([
 `db.flightData.updateMany({},{$set:{status: {description: "on-time", lastUpdated: "1 hour ago",details:{responsible: "Kaushal Kumar"} }}})`
 
 `db.passengers.updateOne({name: "Albert Twostone"}, {$set: {hobbies:["sports","cooking"]}})`
+
+`db.passengers.findOne({name: "Albert Twostone"}).hobbies`
+
+`db.passengers.find({hobbies:"sports"}).pretty()`
+
+`db.flightData.find({"status.description":"on-time"}).pretty()`
+
+`db.flightData.find({"status.details.responsible":"Kaushal Kumar"}).pretty()`
+
+`db.patients.insertMany([{fistName: "Kaushal", lastName: "Kumar", age : 28, history: [{disease: "cold", treatment: 1}]},{fistName: "Kumar", lastName: "Kaushal", age : 29, history: [{disease: "fever", treatment: 0}]},{fistName: "Professor", lastName: "Pandit", age : 30, history: [{disease: "typhoid", treatment: 2}]}])`
+
+`db.patients.updateOne({fistName:"Professor"}, {$set:{lastName: "Kumar", age:27, history:[{disease: "very sad", treatment: 64}]}})`
+
+`db.patients.find({age:{$gt:27}}).pretty()`
+
+`db.patients.deleteMany({"history.disease":"cold"})`
