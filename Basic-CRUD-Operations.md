@@ -195,3 +195,11 @@ db.flightData.insertMany([
 `db.passengers.find().toArray()`
 
 `db.passengers.find().forEach((passengerData) => {printjson(passengerData)})`
+
+`db.passengers.find({},{name:1, _id :0}).pretty()`
+
+`db.flightData.updateMany({},{$set:{status: {description: "on-time", lastUpdated: "1 hour ago"}}})`
+
+`db.flightData.updateMany({},{$set:{status: {description: "on-time", lastUpdated: "1 hour ago",details:{responsible: "Kaushal Kumar"} }}})`
+
+`db.passengers.updateOne({name: "Albert Twostone"}, {$set: {hobbies:["sports","cooking"]}})`
